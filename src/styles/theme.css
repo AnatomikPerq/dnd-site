@@ -1,0 +1,449 @@
+/* ============================================================
+   ПЕПЕЛ И ЧЕШУЯ · Дизайн-система
+   Тёмное фэнтези: пепел, ковка, кристаллы, шторм, чешуя
+   ============================================================ */
+
+:root {
+  /* — Пепел и камень (фон, глубина) — */
+  --void:       #08080a;
+  --ash-950:    #0c0c10;
+  --ash-900:    #111117;
+  --ash-850:    #16161d;
+  --ash-800:    #1c1c25;
+  --ash-750:    #23232e;
+  --ash-700:    #2b2b38;
+  --ash-600:    #363644;
+
+  /* — Железо и кромки — */
+  --iron:       #45454f;
+  --iron-light: #5a5a66;
+  --iron-dim:   #33333c;
+
+  /* — Кость / пергамент (текст) — */
+  --bone:       #e7ddcb;
+  --bone-soft:  #cfc4ae;
+  --bone-dim:   #9a9080;
+  --bone-faint: #6b6559;
+
+  /* — Ковка / огонь (главный акцент) — */
+  --ember:      #ff6a2c;
+  --ember-hot:  #ff8a3d;
+  --ember-glow: #ffb066;
+  --forge:      #c73a1f;
+  --forge-deep: #8a2412;
+
+  /* — Шторм / лёд (Синевея, Штормовые) — */
+  --storm:      #4db6e8;
+  --storm-hot:  #7fd8ff;
+  --storm-glow: #a8e8ff;
+  --storm-deep: #1c5c80;
+
+  /* — Кристалл жизни / заря (Зоревые, золото) — */
+  --gold:       #e8c14a;
+  --gold-hot:   #ffd970;
+  --gold-deep:  #a07d1c;
+
+  /* — Яд / гниль (Терравин, Гнилодыхи) — */
+  --venom:      #7ba85a;
+  --venom-deep: #3f5a2c;
+
+  /* — Пепельник / некро (Морнгар) — */
+  --necro:      #8a6fb0;
+  --necro-deep: #4a3a63;
+
+  /* — Кровь / опасность — */
+  --blood:      #b6303a;
+
+  /* — Семантика — */
+  --bg:         var(--void);
+  --panel:      rgba(20, 20, 27, 0.72);
+  --panel-solid: #15151c;
+  --border:     rgba(90, 90, 102, 0.28);
+  --border-hot: rgba(255, 106, 44, 0.42);
+  --text:       var(--bone);
+  --text-dim:   var(--bone-dim);
+  --accent:     var(--ember);
+
+  /* — Типографика — */
+  --font-display: 'Cinzel Decorative', 'Cinzel', serif;
+  --font-head:    'Cinzel', 'Marcellus', serif;
+  --font-title:   'Marcellus', 'Cinzel', serif;
+  --font-body:    'Spectral', Georgia, serif;
+  --font-mono:    'JetBrains Mono', 'Consolas', monospace;
+
+  /* — Тени и свечения — */
+  --glow-ember: 0 0 24px rgba(255, 106, 44, 0.35);
+  --glow-storm: 0 0 24px rgba(77, 182, 232, 0.35);
+  --glow-gold:  0 0 24px rgba(232, 193, 74, 0.35);
+  --shadow-panel: 0 18px 50px -20px rgba(0, 0, 0, 0.85);
+  --shadow-deep:  0 30px 80px -30px rgba(0, 0, 0, 0.9);
+
+  /* — Прочее — */
+  --radius:     4px;
+  --radius-lg:  8px;
+  --edge: 1px solid var(--border);
+}
+
+/* ============================================================
+   Сброс и база
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* Атмосферный слоистый фон всего сайта */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(1200px 700px at 78% -8%, rgba(255, 106, 44, 0.10), transparent 60%),
+    radial-gradient(1000px 800px at 12% 108%, rgba(77, 182, 232, 0.08), transparent 55%),
+    radial-gradient(700px 500px at 50% 40%, rgba(232, 193, 74, 0.03), transparent 70%),
+    linear-gradient(180deg, #08080a 0%, #0b0b0f 40%, #0a0a0d 100%);
+}
+
+/* Тонкая «чешуйчатая» текстура-шум поверх */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.018' stroke-width='1'%3E%3Cpath d='M0 35 Q35 0 70 35 Q105 70 140 35'/%3E%3Cpath d='M0 105 Q35 70 70 105 Q105 140 140 105'/%3E%3Cpath d='M-70 70 Q-35 35 0 70 Q35 105 70 70 Q105 35 140 70 Q175 105 210 70'/%3E%3C/g%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-head);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--bone);
+  margin: 0 0 0.5em;
+  letter-spacing: 0.01em;
+}
+
+p { margin: 0 0 1em; }
+
+a { color: var(--ember-hot); text-decoration: none; transition: color 0.2s; }
+a:hover { color: var(--ember-glow); }
+
+::selection { background: rgba(255, 106, 44, 0.32); color: #fff; }
+
+/* Скроллбар */
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: var(--ash-950); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--forge-deep), var(--ash-700));
+  border: 2px solid var(--ash-950);
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(var(--forge), var(--ash-600)); }
+
+/* ============================================================
+   Утилиты
+   ============================================================ */
+.container { width: min(1200px, 92vw); margin-inline: auto; }
+.container-narrow { width: min(880px, 92vw); margin-inline: auto; }
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--ember);
+  margin-bottom: 0.8rem;
+  display: inline-block;
+}
+
+.text-dim { color: var(--text-dim); }
+.text-storm { color: var(--storm-hot); }
+.text-ember { color: var(--ember-hot); }
+.text-gold { color: var(--gold-hot); }
+.mono { font-family: var(--font-mono); }
+
+/* Руническая линия-разделитель */
+.rune-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--iron);
+  margin: 2.5rem 0;
+}
+.rune-divider::before,
+.rune-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--iron), transparent);
+}
+.rune-divider span { font-size: 1.1rem; color: var(--ember); opacity: 0.7; }
+
+/* ============================================================
+   Панели / карточки
+   ============================================================ */
+.panel {
+  position: relative;
+  background: var(--panel);
+  border: var(--edge);
+  border-radius: var(--radius);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-panel);
+}
+
+.panel-hot { border-color: var(--border-hot); }
+
+/* Уголки «кованой» рамки */
+.framed {
+  position: relative;
+  border: 1px solid var(--iron-dim);
+  background:
+    linear-gradient(var(--ash-900), var(--ash-850));
+}
+.framed::before, .framed::after {
+  content: '';
+  position: absolute;
+  width: 14px; height: 14px;
+  border: 2px solid var(--ember);
+  opacity: 0.6;
+}
+.framed::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
+.framed::after  { bottom: -1px; right: -1px; border-left: 0; border-top: 0; }
+
+.card {
+  background: linear-gradient(160deg, var(--ash-850), var(--ash-900));
+  border: 1px solid var(--iron-dim);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.5rem;
+  transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+.card:hover {
+  border-color: var(--border-hot);
+  transform: translateY(-3px);
+  box-shadow: 0 20px 40px -22px rgba(255, 106, 44, 0.4);
+}
+
+/* ============================================================
+   Кнопки
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-head);
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  padding: 0.7rem 1.4rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--iron);
+  background: linear-gradient(var(--ash-750), var(--ash-850));
+  color: var(--bone);
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
+}
+.btn:hover {
+  border-color: var(--ember);
+  color: var(--ember-glow);
+  box-shadow: var(--glow-ember);
+}
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.btn-primary {
+  background: linear-gradient(var(--forge), var(--forge-deep));
+  border-color: var(--ember);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: linear-gradient(var(--ember), var(--forge));
+  box-shadow: var(--glow-ember);
+  color: #fff;
+}
+
+.btn-storm { }
+.btn-storm:hover { border-color: var(--storm); color: var(--storm-glow); box-shadow: var(--glow-storm); }
+
+.btn-ghost { background: transparent; }
+.btn-sm { padding: 0.4rem 0.85rem; font-size: 0.78rem; }
+.btn-icon { padding: 0.5rem 0.7rem; }
+
+/* ============================================================
+   Формы
+   ============================================================ */
+label { font-family: var(--font-title); font-size: 0.85rem; color: var(--bone-soft); letter-spacing: 0.03em; }
+
+input, select, textarea {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--bone);
+  background: var(--ash-950);
+  border: 1px solid var(--iron-dim);
+  border-radius: var(--radius);
+  padding: 0.55rem 0.75rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--ember);
+  box-shadow: 0 0 0 3px rgba(255, 106, 44, 0.12);
+}
+input[type="number"] { font-family: var(--font-mono); }
+select option { background: var(--ash-900); }
+
+/* Числовой степпер */
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--iron-dim);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--ash-950);
+}
+.stepper button {
+  width: 34px; height: 38px;
+  border: 0;
+  background: var(--ash-800);
+  color: var(--ember-hot);
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.stepper button:hover { background: var(--ash-700); }
+.stepper .val {
+  width: 46px; text-align: center;
+  font-family: var(--font-mono); font-size: 1.1rem;
+  color: var(--bone);
+}
+
+/* ============================================================
+   Таблицы
+   ============================================================ */
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+.tbl th {
+  text-align: left;
+  font-family: var(--font-title);
+  font-weight: 500;
+  color: var(--ember-hot);
+  letter-spacing: 0.04em;
+  padding: 0.6rem 0.8rem;
+  border-bottom: 1px solid var(--border-hot);
+  white-space: nowrap;
+}
+.tbl td {
+  padding: 0.55rem 0.8rem;
+  border-bottom: 1px solid var(--iron-dim);
+  color: var(--bone-soft);
+  vertical-align: top;
+}
+.tbl tr:hover td { background: rgba(255, 106, 44, 0.04); }
+.tbl-wrap { overflow-x: auto; border: var(--edge); border-radius: var(--radius); }
+
+/* ============================================================
+   Чипы / бейджи
+   ============================================================ */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  padding: 0.22rem 0.6rem;
+  border-radius: 100px;
+  border: 1px solid var(--iron);
+  background: var(--ash-800);
+  color: var(--bone-soft);
+  text-transform: uppercase;
+}
+.chip-ember { border-color: var(--border-hot); color: var(--ember-hot); background: rgba(255,106,44,0.08); }
+.chip-storm { border-color: rgba(77,182,232,0.4); color: var(--storm-hot); background: rgba(77,182,232,0.08); }
+.chip-gold  { border-color: rgba(232,193,74,0.4); color: var(--gold-hot); background: rgba(232,193,74,0.08); }
+.chip-venom { border-color: rgba(123,168,90,0.4); color: var(--venom); background: rgba(123,168,90,0.08); }
+.chip-necro { border-color: rgba(138,111,176,0.4); color: var(--necro); background: rgba(138,111,176,0.08); }
+
+/* Элементальные цвета для стихий драконов */
+.el-fire   { color: var(--ember-hot); }
+.el-ice    { color: var(--storm-hot); }
+.el-storm  { color: #b9a4ff; }
+.el-stone  { color: #c9a877; }
+.el-wind   { color: #cfd8dc; }
+.el-venom  { color: var(--venom); }
+.el-light  { color: var(--gold-hot); }
+.el-ash    { color: var(--necro); }
+
+/* ============================================================
+   Анимации
+   ============================================================ */
+@keyframes emberFloat {
+  0%   { transform: translateY(0) translateX(0); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 0.8; }
+  100% { transform: translateY(-110vh) translateX(var(--drift, 20px)); opacity: 0; }
+}
+@keyframes crystalPulse {
+  0%, 100% { opacity: 0.5; filter: drop-shadow(0 0 6px currentColor); }
+  50%      { opacity: 1; filter: drop-shadow(0 0 16px currentColor); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-12px); }
+}
+
+.fade-up { animation: fadeUp 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.fade-up-2 { animation: fadeUp 0.7s 0.12s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.fade-up-3 { animation: fadeUp 0.7s 0.24s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+/* Мерцающий золотой текст (для заголовков-легенд) */
+.shimmer-text {
+  background: linear-gradient(90deg, var(--bone) 20%, var(--gold-hot) 50%, var(--bone) 80%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================
+   Адаптив
+   ============================================================ */
+@media (max-width: 720px) {
+  body { font-size: 16px; }
+  .container, .container-narrow { width: 92vw; }
+}
