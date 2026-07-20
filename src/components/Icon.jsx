@@ -63,6 +63,11 @@ const P = {
       <path d="m12 2 2.3 5.6L20 5.5l-2.5 5.3 4.5 2.6-5.6 1.2 1.3 5.9-4.7-3.6-4.7 3.6 1.3-5.9L4 13.4l4.5-2.6L6 5.5l5.7 2.1Z" />
     </>
   ),
+  bolt: (
+    <>
+      <path d="M13.5 2 5 13.5h5.5L9.5 22 19 10h-6Z" />
+    </>
+  ),
   lantern: (
     <>
       <path d="M9 3h6M10 3v2.5M14 3v2.5" />
@@ -88,6 +93,13 @@ const P = {
       <path d="M4 21V8l8-5 8 5v13Z" />
       <path d="M9 21v-5c0-1.7 1.3-3 3-3s3 1.3 3 3v5" />
       <path d="M12 3V1M6.5 6.2 5 4.8M17.5 6.2 19 4.8" />
+    </>
+  ),
+  ingot: (
+    <>
+      <path d="M9 4.5h6.5l2.5 4.5H7Z" />
+      <path d="M4.5 13h6.5l2.5 4.5H2.5Z" />
+      <path d="M13.5 13H20l2 4.5h-8Z" />
     </>
   ),
   /* — Оружие и снаряжение — */
@@ -470,3 +482,6 @@ export default function Icon({ name, size = 20, strokeWidth = 1.6, className = '
 }
 
 export const ICON_NAMES = Object.keys(P)
+
+// Сырые path-ы — для вставки прямо в чужой SVG (карта, декор)
+export const ICON_PATHS = P

@@ -14,6 +14,9 @@ import Session from './pages/Session.jsx'
 import Codex from './pages/Codex.jsx'
 import Encounters from './pages/Encounters.jsx'
 import MapPage from './pages/MapPage.jsx'
+import Elements from './pages/Elements.jsx'
+import Synergy from './pages/Synergy.jsx'
+import Smeltery from './pages/Smeltery.jsx'
 
 export default function App() {
   return (
@@ -22,7 +25,10 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/mir" element={<Lore />} />
         <Route path="/drakony" element={<Dragons />} />
+        <Route path="/stihii" element={<Elements />} />
         <Route path="/klassy" element={<Classes />} />
+        <Route path="/simbioz" element={<Synergy />} />
+        <Route path="/plavilnya" element={<Smeltery />} />
         <Route path="/kristally" element={<Crystals />} />
         <Route path="/kuznica" element={<CharacterForge />} />
         <Route path="/doverie" element={<TrustTracker />} />

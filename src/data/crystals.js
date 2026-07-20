@@ -26,9 +26,11 @@ export const RANK_INFO = [
 export const ELEMENTS = [
   { key: 'fire',  name: 'Огонь',  css: 'el-fire',  color: 'var(--ember-hot)', breed: 'Огнезевы', mult: 1 },
   { key: 'ice',   name: 'Лёд',    css: 'el-ice',   color: 'var(--storm-hot)', breed: 'Хладобоки', mult: 1 },
+  { key: 'water', name: 'Вода',   css: 'el-water', color: 'var(--tide)',      breed: 'Волногривы', mult: 1 },
   { key: 'storm', name: 'Молния', css: 'el-storm', color: '#b9a4ff',          breed: 'Штормовые', mult: 1 },
   { key: 'stone', name: 'Камень', css: 'el-stone', color: '#c9a877',          breed: 'Камнегрызы', mult: 1 },
   { key: 'wind',  name: 'Ветер',  css: 'el-wind',  color: '#cfd8dc',          breed: 'Ветрокрылы', mult: 1 },
+  { key: 'grass', name: 'Трава',  css: 'el-grass', color: 'var(--leaf)',      breed: 'Корнероги', mult: 1 },
   { key: 'venom', name: 'Яд',     css: 'el-venom', color: 'var(--venom)',     breed: 'Гнилодыхи', mult: 1 },
   { key: 'life',  name: 'Свет / Жизнь', css: 'el-light', color: 'var(--gold-hot)', breed: 'Зоревые', mult: 3, note: 'единственный источник лечения; ×3 цена' },
   { key: 'ash',   name: 'Пепел / Тьма', css: 'el-ash', color: 'var(--necro)', breed: 'Пепельники', mult: 0.5, note: 'только магия смерти; оборот запрещён (×0.5, но тюрьма)' },

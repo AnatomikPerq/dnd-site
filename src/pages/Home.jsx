@@ -15,6 +15,8 @@ const TOOLS = [
   { to: '/kristally', icon: 'crystal', title: 'Кристаллы', desc: 'Цены по рангам и стихиям, помощник каста, бросок осечки, урон гнёзд и гранат.', tag: 'Калькулятор', tone: 'storm' },
   { to: '/doverie', icon: 'dragon', title: 'Шкала Доверия', desc: 'Трекер драконов −3…+3, журнал поступков, «протянутая рука». Сохраняется.', tag: 'Трекер', tone: 'gold' },
   { to: '/kompanon', icon: 'egg', title: 'Дракон-компаньон', desc: 'Рост по вехам: от дракончика до взрослого. Стойки полёта и механика Уз.', tag: 'Трекер', tone: 'venom' },
+  { to: '/simbioz', icon: 'claw', title: 'Симбиоз', desc: 'Классовые дары дракону: новый дар каждые два уровня. Считает КД, урон, доверие и перки пары.', tag: 'Калькулятор', tone: 'gold' },
+  { to: '/plavilnya', icon: 'ingot', title: 'Плавильня', desc: 'Сплавы драконьего дыхания: от серянки до жеодита. Класс металла = ранг дракона. Цена, свойства, брак.', tag: 'Калькулятор', tone: '' },
   { to: '/kosti', icon: 'd20', title: 'Кости', desc: 'Объёмный бросок с кувырком, проверки против УС, преимущество и помеха.', tag: 'Инструмент', tone: 'necro' },
   { to: '/vstrechi', icon: 'target', title: 'Встречи на Осколках', desc: 'Генератор случайных встреч по тирам: локация, кто, осложнение, знамение, добыча.', tag: 'Генератор', tone: '' },
   { to: '/bestiariy', icon: 'book', title: 'Бестиарий', desc: 'Статблоки сеттинга плюс библиотека заклинаний и монстров из D&D 5e API.', tag: 'Справочник', tone: 'storm' },
@@ -23,6 +25,7 @@ const TOOLS = [
 const LORE = [
   { to: '/karta', icon: 'compass', title: 'Карта Осколков', text: 'Интерактивный атлас архипелага: порт, кланы, заставы, гнездовья.' },
   { to: '/drakony', icon: 'dragon', title: 'Драконы', text: 'Ранги разума, породы-стихии, биология истока, приручение и полёт.' },
+  { to: '/stihii', icon: 'bolt', title: 'Стихии', text: 'Десять стихий, колесо контр, дуэльный калькулятор, гибриды и стихийные острова.' },
   { to: '/klassy', icon: 'sword', title: 'Классы', text: '13 классов, переработанных под драконов и кристаллы.' },
   { to: '/sessiya-1', icon: 'scroll', title: 'Сессия 1', text: '«Пепельный Контракт» — 9 сцен, 6 прологов, секреты мастера.' },
 ]
@@ -40,8 +43,15 @@ export default function Home() {
               animation: 'floatSlow 9s ease-in-out infinite',
             }}
           />
+          {/* Дальний дракон пересекает небо раз в минуту */}
+          <div className="hero-flyer">
+            <DragonSilhouette style={{ width: 220 }} />
+          </div>
+          <div className="hero-fog f1" />
+          <div className="hero-fog f2" />
           <ScaleField opacity={0.035} style={{ color: 'var(--bone)' }} />
         </div>
+        <div className="hero-lightning" />
         <div className="hero-glow" />
 
         <div className="hero-inner">

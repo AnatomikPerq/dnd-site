@@ -47,6 +47,14 @@
   --venom:      #7ba85a;
   --venom-deep: #3f5a2c;
 
+  /* — Прилив / вода (Волногривы) — */
+  --tide:       #3ec6c0;
+  --tide-deep:  #1c6360;
+
+  /* — Листва / трава (Корнероги) — */
+  --leaf:       #8ed05e;
+  --leaf-deep:  #47702c;
+
   /* — Пепельник / некро (Морнгар) — */
   --necro:      #8a6fb0;
   --necro-deep: #4a3a63;
@@ -304,6 +312,21 @@ input:focus, select:focus, textarea:focus {
   box-shadow: 0 0 0 3px rgba(255, 106, 44, 0.12);
 }
 input[type="number"] { font-family: var(--font-mono); }
+input[type="range"] { accent-color: var(--ember); padding: 0; }
+
+/* Селекты: своя стрелка с запасом тёмной зоны справа, текст не наезжает */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.7rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23ff8a3d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+select:hover { border-color: var(--iron); }
 select option { background: var(--ash-900); }
 
 /* Числовой степпер */
@@ -384,9 +407,11 @@ select option { background: var(--ash-900); }
 /* Элементальные цвета для стихий драконов */
 .el-fire   { color: var(--ember-hot); }
 .el-ice    { color: var(--storm-hot); }
+.el-water  { color: var(--tide); }
 .el-storm  { color: #b9a4ff; }
 .el-stone  { color: #c9a877; }
 .el-wind   { color: #cfd8dc; }
+.el-grass  { color: var(--leaf); }
 .el-venom  { color: var(--venom); }
 .el-light  { color: var(--gold-hot); }
 .el-ash    { color: var(--necro); }

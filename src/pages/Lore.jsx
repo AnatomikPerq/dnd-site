@@ -1,10 +1,11 @@
 import { useState } from 'react'
-import { GEOGRAPHY, EPOCHS, POWERS, FACTIONS, GODS, DM_SECRETS, ACTS } from '../data/world.js'
+import { GEOGRAPHY, CONTINENTS, EPOCHS, POWERS, FACTIONS, GODS, DM_SECRETS, ACTS } from '../data/world.js'
 import { Spoiler } from '../components/UI.jsx'
 import { PageCrest } from '../components/Ornaments.jsx'
 
 const SECTIONS = [
   { key: 'geo', label: 'География' },
+  { key: 'world', label: 'Большой мир' },
   { key: 'history', label: 'История' },
   { key: 'empire', label: 'Империя' },
   { key: 'factions', label: 'Фракции' },
@@ -41,12 +42,32 @@ export default function Lore() {
         </div>
       )}
 
+      {sec === 'world' && (
+        <>
+          <p className="text-dim" style={{ maxWidth: 760 }}>
+            <b className="text-ember">Наследие Первого.</b> Когда-то люди были слабейшим видом мира.
+            Потом кузнец Кальдер убил дракона, сковал из его жеоды броню и повёл двенадцать воинов
+            через материк. После его смерти двенадцать разделились на три клана — и разрезали
+            континент на три равных удела. Всё, что на картах, выросло из той ночи Раздела.
+          </p>
+          <div className="grid grid-auto">
+            {CONTINENTS.map((c) => (
+              <div key={c.name} className="card">
+                <div className="chip chip-storm" style={{ marginBottom: '0.6rem' }}>{c.tag}</div>
+                <h3 style={{ fontFamily: 'var(--font-title)', margin: '0 0 0.4rem' }}>{c.name}</h3>
+                <p style={{ margin: 0, color: 'var(--bone-dim)', fontSize: '0.9rem' }}>{c.text}</p>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+
       {sec === 'history' && (
         <div className="timeline">
           {EPOCHS.map((e, i) => (
             <div key={e.name} className="card" style={{ position: 'relative', marginBottom: '1rem', borderLeft: '3px solid var(--ember)' }}>
               <div className="row" style={{ gap: '0.8rem', alignItems: 'baseline' }}>
-                <span className="mono text-ember" style={{ fontSize: '1.4rem' }}>{['Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ', 'Ⅴ'][i]}</span>
+                <span className="mono text-ember" style={{ fontSize: '1.4rem' }}>{['Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ', 'Ⅴ', 'Ⅵ', 'Ⅶ'][i]}</span>
                 <div>
                   <h3 style={{ fontFamily: 'var(--font-title)', margin: 0 }}>{e.name}</h3>
                   <span className="mono text-dim" style={{ fontSize: '0.78rem' }}>{e.when}</span>
