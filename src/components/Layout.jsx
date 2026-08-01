@@ -12,6 +12,7 @@ const NAV = [
       { to: '/mir', label: 'Мир' },
       { to: '/karta', label: 'Карта' },
       { to: '/drakony', label: 'Драконы' },
+      { to: '/gnezdovie', label: 'Гнездовье' },
       { to: '/stihii', label: 'Стихии' },
       { to: '/bestiariy', label: 'Бестиарий' },
     ],

@@ -9,6 +9,7 @@ import TrustTracker from './pages/TrustTracker.jsx'
 import Companion from './pages/Companion.jsx'
 import Dice from './pages/Dice.jsx'
 import Bestiary from './pages/Bestiary.jsx'
+import DragonBestiary from './pages/DragonBestiary.jsx'
 import Classes from './pages/Classes.jsx'
 import Session from './pages/Session.jsx'
 import Codex from './pages/Codex.jsx'
@@ -28,6 +29,7 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/mir" element={<Lore />} />
         <Route path="/drakony" element={<Dragons />} />
+        <Route path="/gnezdovie" element={<DragonBestiary />} />
         <Route path="/stihii" element={<Elements />} />
         <Route path="/klassy" element={<Classes />} />
         <Route path="/puti" element={<Paths />} />
