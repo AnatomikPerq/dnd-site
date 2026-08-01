@@ -4,23 +4,47 @@ import Embers from './Embers.jsx'
 import Icon from './Icon.jsx'
 import { DragonCrest } from './Ornaments.jsx'
 
+// Навигация сгруппирована: на фронтире слишком много инструментов, чтобы висеть в одну строку
 const NAV = [
-  { to: '/mir', label: 'Мир' },
-  { to: '/karta', label: 'Карта' },
-  { to: '/drakony', label: 'Драконы' },
-  { to: '/stihii', label: 'Стихии' },
-  { to: '/klassy', label: 'Классы' },
-  { to: '/simbioz', label: 'Симбиоз' },
-  { to: '/kristally', label: 'Кристаллы' },
-  { to: '/plavilnya', label: 'Плавильня' },
-  { to: '/kuznica', label: 'Кузница' },
-  { to: '/doverie', label: 'Доверие' },
-  { to: '/kompanon', label: 'Компаньон' },
-  { to: '/kosti', label: 'Кости' },
-  { to: '/vstrechi', label: 'Встречи' },
-  { to: '/bestiariy', label: 'Бестиарий' },
-  { to: '/sessiya-1', label: 'Сессия 1' },
-  { to: '/spravochnik', label: 'Справочник' },
+  {
+    label: 'Мир',
+    items: [
+      { to: '/mir', label: 'Мир' },
+      { to: '/karta', label: 'Карта' },
+      { to: '/drakony', label: 'Драконы' },
+      { to: '/stihii', label: 'Стихии' },
+      { to: '/bestiariy', label: 'Бестиарий' },
+    ],
+  },
+  {
+    label: 'Магия',
+    items: [
+      { to: '/kristally', label: 'Кристаллы' },
+      { to: '/krugi', label: 'Круги' },
+      { to: '/pech', label: 'Печь' },
+      { to: '/plavilnya', label: 'Плавильня' },
+    ],
+  },
+  {
+    label: 'Игроки',
+    items: [
+      { to: '/klassy', label: 'Классы' },
+      { to: '/puti', label: 'Пути' },
+      { to: '/kuznica', label: 'Кузница' },
+      { to: '/kompanon', label: 'Компаньон' },
+      { to: '/simbioz', label: 'Симбиоз' },
+      { to: '/doverie', label: 'Доверие' },
+    ],
+  },
+  {
+    label: 'Стол',
+    items: [
+      { to: '/kosti', label: 'Кости' },
+      { to: '/vstrechi', label: 'Встречи' },
+      { to: '/sessiya-1', label: 'Сессия 1' },
+      { to: '/spravochnik', label: 'Справочник' },
+    ],
+  },
 ]
 
 export default function Layout({ children }) {
@@ -56,11 +80,24 @@ export default function Layout({ children }) {
           </button>
 
           <nav className={`nav ${open ? 'open' : ''}`}>
-            {NAV.map((n) => (
-              <NavLink key={n.to} to={n.to} className={({ isActive }) => (isActive ? 'active' : '')}>
-                {n.label}
-              </NavLink>
-            ))}
+            {NAV.map((g) => {
+              const active = g.items.some((i) => i.to === location.pathname)
+              return (
+                <div key={g.label} className="nav-group">
+                  <button className={`nav-group-btn ${active ? 'active' : ''}`}>
+                    {g.label}
+                    <i className="nav-chev" aria-hidden="true" />
+                  </button>
+                  <div className="nav-drop">
+                    {g.items.map((n) => (
+                      <NavLink key={n.to} to={n.to} className={({ isActive }) => (isActive ? 'active' : '')}>
+                        {n.label}
+                      </NavLink>
+                    ))}
+                  </div>
+                </div>
+              )
+            })}
           </nav>
         </div>
       </header>
@@ -71,7 +108,7 @@ export default function Layout({ children }) {
         <p className="quote">«Небо принадлежало им. Мы отняли его по осколку.»</p>
         <p>
           <span className="mono" style={{ letterSpacing: '0.2em', fontSize: '0.75rem' }}>
-            ПЕПЕЛ И ЧЕШУЯ · v1.0 · МИР ДЫШИТ, ПОКА ВЫ ИГРАЕТЕ
+            ПЕПЕЛ И ЧЕШУЯ · v1.1 · МИР ДЫШИТ, ПОКА ВЫ ИГРАЕТЕ
           </span>
         </p>
       </footer>

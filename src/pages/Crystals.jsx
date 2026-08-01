@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import {
   RANK_INFO, RANK_PRICES, ELEMENTS, CUTS, crystalPrice,
   MISFIRE_TABLE, TECH, CURRENCY,
@@ -38,6 +39,14 @@ export default function Crystals() {
       {tab === 'misfire' && <Misfire />}
       {tab === 'tech' && <Tech />}
       {tab === 'ref' && <Reference />}
+
+      <div className="muted-box" style={{ marginTop: '2rem', borderColor: 'var(--border-hot)' }}>
+        <b className="text-ember"><Icon name="orb" size={16} /> Что происходит с камнем в момент каста.</b>
+        <span className="text-dim"> Кристалл не дробят в пыль — из него тянут чернила и рисуют круг, а сам камень
+          кладут в середину: это настройка заклинания. Фигуры, печати, усиления и таблица кривого круга —
+          на странице <Link to="/krugi">Круги</Link>. Откуда камни берутся и почему Дома предпочитают
+          доить, а не убивать, — в <Link to="/pech">Печи</Link>.</span>
+      </div>
     </main>
   )
 }

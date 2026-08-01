@@ -17,6 +17,9 @@ import MapPage from './pages/MapPage.jsx'
 import Elements from './pages/Elements.jsx'
 import Synergy from './pages/Synergy.jsx'
 import Smeltery from './pages/Smeltery.jsx'
+import Circles from './pages/Circles.jsx'
+import Furnace from './pages/Furnace.jsx'
+import Paths from './pages/Paths.jsx'
 
 export default function App() {
   return (
@@ -27,9 +30,12 @@ export default function App() {
         <Route path="/drakony" element={<Dragons />} />
         <Route path="/stihii" element={<Elements />} />
         <Route path="/klassy" element={<Classes />} />
+        <Route path="/puti" element={<Paths />} />
         <Route path="/simbioz" element={<Synergy />} />
         <Route path="/plavilnya" element={<Smeltery />} />
+        <Route path="/pech" element={<Furnace />} />
         <Route path="/kristally" element={<Crystals />} />
+        <Route path="/krugi" element={<Circles />} />
         <Route path="/kuznica" element={<CharacterForge />} />
         <Route path="/doverie" element={<TrustTracker />} />
         <Route path="/kompanon" element={<Companion />} />
