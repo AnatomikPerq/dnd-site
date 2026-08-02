@@ -1,4 +1,5 @@
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
+import { createPortal } from 'react-dom'
 import { DRAGONS, DRAGON_CLASSES, RANK_ROMAN } from '../data/bestiary.js'
 import { RANKS, STATBLOCKS } from '../data/dragons.js'
 import { ELEMENTS } from '../data/crystals.js'
@@ -22,6 +23,7 @@ export default function DragonBestiary() {
   const [rank, setRank] = useState(0)
   const [element, setElement] = useState('')
   const [cls, setCls] = useState('')
+  const [zoom, setZoom] = useState(null)
 
   const list = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -90,7 +92,7 @@ export default function DragonBestiary() {
       )}
 
       <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))', gap: '1.5rem' }}>
-        {list.map((d) => <DragonCard key={d.id} d={d} />)}
+        {list.map((d) => <DragonCard key={d.id} d={d} onZoom={setZoom} />)}
       </div>
 
       {list.length === 0 && (
@@ -100,12 +102,67 @@ export default function DragonBestiary() {
       )}
 
       <SettingBlocks />
+
+      {zoom && <Lightbox d={zoom} onClose={() => setZoom(null)} />}
     </main>
   )
 }
 
+/* ---------- ПРОСМОТР КАРТИНКИ ЦЕЛИКОМ ---------- */
+function Lightbox({ d, onClose }) {
+  const el = EL[d.element]
+
+  // Esc закрывает, фон под окном не прокручивается
+  useEffect(() => {
+    const onKey = (e) => { if (e.key === 'Escape') onClose() }
+    window.addEventListener('keydown', onKey)
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.body.style.overflow = prev
+    }
+  }, [onClose])
+
+  // Через портал: у страницы есть трансформированные предки, и fixed внутри них ломается
+  return createPortal(
+    <div
+      onClick={onClose}
+      style={{
+        position: 'fixed', inset: 0, zIndex: 200,
+        background: 'rgba(8, 6, 5, 0.92)',
+        display: 'flex', flexDirection: 'column',
+        alignItems: 'center', justifyContent: 'center',
+        padding: '2rem 1rem', cursor: 'zoom-out',
+      }}
+    >
+      <img
+        src={d.img}
+        alt={d.name}
+        onClick={(e) => e.stopPropagation()}
+        style={{
+          maxWidth: '100%', maxHeight: '78vh', objectFit: 'contain',
+          border: `1px solid ${el.color}`, borderRadius: 4, cursor: 'default',
+        }}
+      />
+
+      <div style={{ textAlign: 'center', marginTop: '1rem' }}>
+        <div style={{ fontFamily: 'var(--font-title)', fontSize: '1.3rem', color: el.color }}>{d.name}</div>
+        <div className="mono text-dim" style={{ fontSize: '0.75rem' }}>
+          {d.en} · ранг {RANK_ROMAN[d.rank]} · {el.name}
+        </div>
+      </div>
+
+      <button className="btn" style={{ marginTop: '1rem' }} onClick={onClose}>
+        <Icon name="close" size={15} /> Закрыть (Esc)
+      </button>
+    </div>,
+    document.body,
+  )
+}
+
 /* ---------- КАРТОЧКА ВИДА ---------- */
-function DragonCard({ d }) {
+function DragonCard({ d, onZoom }) {
   const [open, setOpen] = useState(false)
   const [noImg, setNoImg] = useState(false)
   const el = EL[d.element]
@@ -114,10 +171,13 @@ function DragonCard({ d }) {
   return (
     <div className="card" style={{ borderTop: `3px solid ${el.color}`, display: 'flex', flexDirection: 'column' }}>
       <div
+        onClick={() => !noImg && onZoom(d)}
+        title={noImg ? undefined : 'Открыть целиком'}
         style={{
           height: 170, marginBottom: '0.9rem', borderRadius: 4, overflow: 'hidden',
           background: 'var(--iron-dark, #14110f)', display: 'flex',
           alignItems: 'center', justifyContent: 'center', position: 'relative',
+          cursor: noImg ? 'default' : 'zoom-in',
         }}
       >
         {!noImg ? (
